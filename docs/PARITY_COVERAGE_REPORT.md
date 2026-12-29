@@ -299,7 +299,22 @@ Defect found and fixed by this gate: cancelling the x264/FFmpeg export left `ffm
 
 `scripts/audit.mjs` scans every tracked/untracked-but-not-ignored text file and checks the repository layout in five categories: clean-room & proprietary content, hardcoded local paths, secrets & credentials, repository hygiene (`.gitignore` + `git check-ignore` + tracked-file review), and required open-source files. **Result: 39 / 39 checks passed** (`npm run audit` exits 0) over **118 tracked files (109 text files scanned)** in git-aware mode; it runs against `git ls-files --cached --others --exclude-standard` plus `git check-ignore` samples for `node_modules/`, `dist/`, `release/`, `bin/`, `*.dmg`, `_rea_temp/`, `test_export.*`, `test_export_*` and `*.cflow/`. The audit runs in CI (`.github/workflows/ci.yml`) on every push and pull request. Exact final output is recorded in §7.
 
-The public repository ([`assaduzzaman2005/cursorflow`](https://github.com/assaduzzaman2005/cursorflow)) adds an organized, animated presentation without changing the gates above: a hero banner, four-stage workflow diagram and before/after export benchmark (`docs/assets/{hero,workflow,export-benchmark}.svg`, original SMIL-animated SVGs), a rewritten README (table of contents, highlights, install/checksum verification, quick start, architecture, usage, shortcuts, verification matrix, packaging, layout, bundle format, troubleshooting, docs index) and the full [`docs/USER_GUIDE.md`](USER_GUIDE.md). CI runs on `windows-latest` and `ubuntu-latest`; the `Release` workflow builds the Windows NSIS/portable installers and Linux AppImage/deb on a `v*.*.*` tag, generates `SHA256SUMS.txt` and publishes the GitHub Release.
+The public repository ([`assaduzzaman2005/cursorflow`](https://github.com/assaduzzaman2005/cursorflow)) adds an organized, animated presentation without changing the gates above: a hero banner, four-stage workflow diagram and before/after export benchmark (`docs/assets/{hero,workflow,export-benchmark}.svg`, original SMIL-animated SVGs), a rewritten README (table of contents, highlights, install/checksum verification, quick start, architecture, usage, shortcuts, verification matrix, packaging, layout, bundle format, troubleshooting, docs index) and the full [`docs/USER_GUIDE.md`](USER_GUIDE.md). The repository is public with an MIT license, a description, release link and 15 topics.
+
+**GitHub publication and release evidence (commit `42c4b45`, tag `v1.0.0`):**
+
+- **CI run #4** on `main` — **Success** (1m 20s) on both `windows-latest` and `ubuntu-latest`: `npm ci`, telemetry compile (Windows), `npm run audit` (39/39), `npm test` (13 files / 238 tests) and `npm run build`.
+- **Release run #2** on tag `v1.0.0` — **Success** (total 6m 49s): Windows installers 5m 52s, Linux AppImage + deb 1m 34s, Publish GitHub Release 47s. The release workflow's checksum step generated `SHA256SUMS.txt` from all four binaries and `softprops/action-gh-release@v2` published them with the structured release notes.
+- **Published release:** [`v1.0.0`](https://github.com/assaduzzaman2005/cursorflow/releases/tag/v1.0.0) — 7 assets (the four binaries, `SHA256SUMS.txt`, and GitHub's source archives):
+
+| Published asset | Bytes | SHA-256 (from `SHA256SUMS.txt`) |
+|---|---:|---|
+| `CursorFlow-Setup-1.0.0.exe` | 162,188,293 | `a4a93082e2f207d74debe17b82dd178590ea61414bc9274b245c033e8929d11a` |
+| `CursorFlow-Portable-1.0.0.exe` | 150,392,139 | `684b08dcf804cb2c1d67dfe0c04e094f4c6261745cf1777f5dd0112bfac45ca3` |
+| `CursorFlow-1.0.0-linux-x86_64.AppImage` | 116,928,161 | `11b3dca6cbda425486affff144e3e1371d7c39fe0f6448839e671edf10dd13b7` |
+| `CursorFlow-1.0.0-linux-amd64.deb` | 92,269,224 | `cebcccef41e99728f47edaf0af8e84cc05372c1b697a0d1260fdc1e68323fa8f` |
+
+CI-built Windows binaries differ slightly in byte size from the local Windows 11 host build in §4.11 because of build-environment metadata; the local build remains the one exercised by `npm run smoke:packaged`.
 
 ---
 
@@ -390,7 +405,8 @@ npm test → npm run build → native\CursorTelemetry.exe --self-test → npm ru
 | `npm run test:faults` | 12 / 12 checks passed (104.1 s) |
 | `npm run dist:win` + `npm run smoke:packaged` | `CursorFlow-Setup-1.0.0.exe` (162,187,931 B) and `CursorFlow-Portable-1.0.0.exe` (150,404,236 B) built from a 1.16 MB `app.asar`; packaged smoke **PASS** (§4.11) |
 | `npm run audit` | 39 / 39 checks passed, git-aware mode, 118 tracked files (109 text) |
-| Git | `main` branch and tag `v1.0.0` pushed to `github.com/assaduzzaman2005/cursorflow`; clean working tree; no logs, build output, binaries, test media, reference installers or scratch files tracked |
+| Git | `main` branch and annotated tag `v1.0.0` pushed to `github.com/assaduzzaman2005/cursorflow`; clean working tree; no logs, build output, binaries, test media, reference installers or scratch files tracked |
+| GitHub | Public repository with MIT license, description, website link, 15 topics, issues/templates, CI **Success** (#4, 1m 20s) and Release **Success** (#2, 6m 49s) → published [`v1.0.0`](https://github.com/assaduzzaman2005/cursorflow/releases/tag/v1.0.0) with Windows Setup/Portable, Linux AppImage/deb and `SHA256SUMS.txt` |
 
 - **Windows installer checksums (final build):**
 
