@@ -15,10 +15,10 @@ jobs:
     timeout-minutes: 45
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v5
         with:
           node-version: 22
           cache: npm
@@ -50,10 +50,10 @@ jobs:
     timeout-minutes: 45
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v5
         with:
           node-version: 22
           cache: npm
@@ -106,6 +106,25 @@ jobs:
         with:
           generate_release_notes: true
           fail_on_unmatched_files: true
+          body: |
+            ## Downloads
+
+            | Platform | Artifact | Install |
+            | --- | --- | --- |
+            | Windows 11 (x64) | `CursorFlow-Setup-*.exe` | NSIS installer — choose the install folder; creates Start Menu and desktop shortcuts. |
+            | Windows 11 (x64) | `CursorFlow-Portable-*.exe` | Single-file portable executable — no installation required. |
+            | Linux (x64) | `CursorFlow-*-linux-*.AppImage` | `chmod +x` the file and run it. |
+            | Linux (x64) | `CursorFlow-*-linux-*.deb` | `sudo apt install ./CursorFlow-*-linux-*.deb` |
+
+            **Verify your download** against `SHA256SUMS.txt` (attached below): run `sha256sum -c SHA256SUMS.txt` on Linux, or `Get-FileHash <file> -Algorithm SHA256` in PowerShell.
+
+            > **Unsigned builds:** Windows SmartScreen may warn — choose **More info → Run anyway**. Packaged builds bundle FFmpeg/ffprobe and, on Windows, `CursorTelemetry.exe`; no first-run download is needed.
+
+            ## Highlights
+
+            - Cursor-free screen capture with automatic zooms, 240 Hz spring camera motion, original vector cursors and 8 procedural WebGL2 mesh backgrounds.
+            - WebCodecs H.264 fast path: a 6 s 1080p60 project exports in about 9 seconds, with automatic `libx264` retry if hardware encoding fails.
+            - Complete instructions in the [User Guide](https://github.com/assaduzzaman2005/cursorflow/blob/main/docs/USER_GUIDE.md) and [README](https://github.com/assaduzzaman2005/cursorflow#readme).
           files: |
             artifacts/CursorFlow-Setup-*.exe
             artifacts/CursorFlow-Portable-*.exe

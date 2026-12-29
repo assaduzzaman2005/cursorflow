@@ -8,7 +8,7 @@
 - Phase 2 adds a **12-test Playwright Electron end-to-end suite** (`npm run test:e2e`) that drives the real production app — pixel-verified inspector/timeline controls, layout/overflow checks at 1280×720 and 1920×1080, an end-to-end UI MP4 export, zero pageerror/console.error, and fresh documentation screenshots (§4.9).
 - Phase 3 adds a **12-check fault-injection gate** (`npm run test:faults`) — forced QSV failure → automatic `libx264` retry with an ffprobe-valid MP4, mid-export cancellation on both the FFmpeg and WebCodecs paths with zero orphan processes/temp files/partial output, corrupt and edge-case project bundles, and React ErrorBoundary recovery (§4.10).
 - Phase 4 adds **electron-builder packaging** (Windows NSIS installer + portable `.exe`, Linux AppImage + deb, original vector icon, bundled FFmpeg/telemetry helper under `extraResources`) and a packaged-app smoke test of the built executable (§4.11).
-- Phase 5 adds an **open-source hygiene audit** (`npm run audit`), community files, CI/release workflows and a clean initial git history (§4.12).
+- Phase 5 adds an **open-source hygiene audit** (`npm run audit`), community files, CI/release workflows, an organized public repository presentation (animated SVG hero/workflow/benchmark, detailed [`README.md`](README.md) and [`docs/USER_GUIDE.md`](USER_GUIDE.md)) and a public GitHub release at [assaduzzaman2005/cursorflow](https://github.com/assaduzzaman2005/cursorflow) (§4.12).
 
 The FFmpeg raw-frame fallback used by WebM/GIF/explicit `libx264` keeps structured-clone MessagePort frames due to the documented Electron 37 transfer-list bug.
 
@@ -91,7 +91,7 @@ The audit was read-only against a supplied reference macOS installer image, vers
 | E2E tests | `e2e/studio.spec.ts`, `playwright.config.ts` | 12 Playwright tests against the production Electron build: canvas pixel sampling, inspector/timeline interactions, layout/overflow at two viewports, UI MP4 export, documentation screenshots, zero-error assertion |
 | Scripts | `scripts/{build-electron,build_icon,dev,ensure_ffmpeg,compile_telemetry,probe_qsv,smoke_export,smoke_formats,smoke_packaged,sprint2_gate,test_faults,audit}.mjs`, `run_cursorflow.bat`, `scripts/{run_windows,setup_windows}.bat` | Provisioning, compilation with inbox `csc.exe`, QSV probe, icon rasterization, headless smokes, E2E/fault gates, packaged-app smoke, open-source hygiene audit |
 | Packaging & CI | `electron-builder.yml`, `build/icon.{svg,png,ico}`, `.github/workflows/{ci,release}.yml`, `.github/ISSUE_TEMPLATE/*`, `.github/PULL_REQUEST_TEMPLATE.md` | Windows NSIS + portable, Linux AppImage + deb, `extraResources` binaries, original icon, CI on Windows + Linux, tagged GitHub Releases |
-| Docs | `README.md`, `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `SECURITY.md`, `LICENSE`, `docs/{REA_PARITY_MATRIX,PARITY_CHECKLIST,PARITY_COVERAGE_REPORT,ARCHITECTURE,REA_SPEC}.md`, `docs/screenshots/*.png` | This report, build/run/contribute instructions, parity tracking, architecture, screenshots |
+| Docs | `README.md`, `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `SECURITY.md`, `LICENSE`, `docs/{USER_GUIDE,REA_PARITY_MATRIX,PARITY_CHECKLIST,PARITY_COVERAGE_REPORT,ARCHITECTURE,REA_SPEC}.md`, `docs/assets/*.svg`, `docs/screenshots/*.png` | This report, complete user instructions, build/run/contribute instructions, parity tracking, architecture, original animated illustrations and screenshots |
 
 No stubs/TODOs remain in shipping code (`TODO`/`FIXME`/placeholder-only handlers were not used as substitutes for behavior; the presenter placeholder is an intended procedural PiP fallback).
 
@@ -297,7 +297,9 @@ Defect found and fixed by this gate: cancelling the x264/FFmpeg export left `ffm
 
 ### 4.12 Open-source hygiene audit — `npm run audit` (Phase 5)
 
-`scripts/audit.mjs` scans every tracked/untracked-but-not-ignored text file and checks the repository layout in five categories: clean-room & proprietary content, hardcoded local paths, secrets & credentials, repository hygiene (`.gitignore` + `git check-ignore` + tracked-file review), and required open-source files. **Result: 39 / 39 checks passed** (`npm run audit` exits 0) over **114 tracked files (105 text files scanned)** in git-aware mode; it runs against `git ls-files --cached --others --exclude-standard` plus `git check-ignore` samples for `node_modules/`, `dist/`, `release/`, `bin/`, `*.dmg`, `_rea_temp/`, `test_export.*`, `test_export_*` and `*.cflow/`. The audit runs in CI (`.github/workflows/ci.yml`) on every push and pull request. Exact final output is recorded in §7.
+`scripts/audit.mjs` scans every tracked/untracked-but-not-ignored text file and checks the repository layout in five categories: clean-room & proprietary content, hardcoded local paths, secrets & credentials, repository hygiene (`.gitignore` + `git check-ignore` + tracked-file review), and required open-source files. **Result: 39 / 39 checks passed** (`npm run audit` exits 0) over **118 tracked files (109 text files scanned)** in git-aware mode; it runs against `git ls-files --cached --others --exclude-standard` plus `git check-ignore` samples for `node_modules/`, `dist/`, `release/`, `bin/`, `*.dmg`, `_rea_temp/`, `test_export.*`, `test_export_*` and `*.cflow/`. The audit runs in CI (`.github/workflows/ci.yml`) on every push and pull request. Exact final output is recorded in §7.
+
+The public repository ([`assaduzzaman2005/cursorflow`](https://github.com/assaduzzaman2005/cursorflow)) adds an organized, animated presentation without changing the gates above: a hero banner, four-stage workflow diagram and before/after export benchmark (`docs/assets/{hero,workflow,export-benchmark}.svg`, original SMIL-animated SVGs), a rewritten README (table of contents, highlights, install/checksum verification, quick start, architecture, usage, shortcuts, verification matrix, packaging, layout, bundle format, troubleshooting, docs index) and the full [`docs/USER_GUIDE.md`](USER_GUIDE.md). CI runs on `windows-latest` and `ubuntu-latest`; the `Release` workflow builds the Windows NSIS/portable installers and Linux AppImage/deb on a `v*.*.*` tag, generates `SHA256SUMS.txt` and publishes the GitHub Release.
 
 ---
 
@@ -387,8 +389,8 @@ npm test → npm run build → native\CursorTelemetry.exe --self-test → npm ru
 | `npm run test:e2e` | 12 / 12 passed (1.1 min), zero pageerror/console.error, 3 screenshots regenerated |
 | `npm run test:faults` | 12 / 12 checks passed (104.1 s) |
 | `npm run dist:win` + `npm run smoke:packaged` | `CursorFlow-Setup-1.0.0.exe` (162,187,931 B) and `CursorFlow-Portable-1.0.0.exe` (150,404,236 B) built from a 1.16 MB `app.asar`; packaged smoke **PASS** (§4.11) |
-| `npm run audit` | 39 / 39 checks passed, git-aware mode, 114 tracked files (105 text) |
-| Git | `main` branch initialized; single clean commit `feat: initial open-source release of CursorFlow v1.0.0`; `git status` clean; no logs, build output, binaries, test media, reference installers or scratch files tracked |
+| `npm run audit` | 39 / 39 checks passed, git-aware mode, 118 tracked files (109 text) |
+| Git | `main` branch and tag `v1.0.0` pushed to `github.com/assaduzzaman2005/cursorflow`; clean working tree; no logs, build output, binaries, test media, reference installers or scratch files tracked |
 
 - **Windows installer checksums (final build):**
 

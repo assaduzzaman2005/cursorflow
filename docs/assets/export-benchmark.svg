@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 356" width="1280" height="356" role="img" aria-label="Export benchmark: 83.04 seconds before, 9.23 seconds after, 9.0 times faster">
+  <defs>
+    <linearGradient id="b-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0A0D13"/>
+      <stop offset="1" stop-color="#07090E"/>
+    </linearGradient>
+    <radialGradient id="b-glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#34D399" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#34D399" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="b-before" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#475569"/>
+      <stop offset="1" stop-color="#F87171"/>
+    </linearGradient>
+    <linearGradient id="b-after" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#3B82F6"/>
+      <stop offset="1" stop-color="#34D399"/>
+    </linearGradient>
+    <linearGradient id="b-shine" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#FFFFFF" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="b-after-clip">
+      <rect x="56" y="212" width="920" height="34" rx="10"/>
+    </clipPath>
+    <filter id="b-glow-filter" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <rect width="1280" height="356" rx="24" fill="url(#b-bg)"/>
+  <rect x="0.75" y="0.75" width="1278.5" height="354.5" rx="23.25" fill="none" stroke="#FFFFFF" stroke-opacity="0.09" stroke-width="1.5"/>
+  <circle cx="240" cy="230" r="260" fill="url(#b-glow)"/>
+
+  <!-- Header -->
+  <text x="52" y="54" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="25" font-weight="700" letter-spacing="-0.5" fill="#F1F5F9">Export speed, measured.</text>
+  <text x="52" y="80" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13.5" fill="#94A3B8">6-second 1920×1080@60 Sample Demo (360 frames) on Windows 11 — same project, two pipelines.</text>
+
+  <!-- 9.0x faster badge -->
+  <g>
+    <rect x="1034" y="34" width="194" height="38" rx="19" fill="#F59E0B" fill-opacity="0.13" stroke="#F59E0B" stroke-opacity="0.45"/>
+    <text x="1131" y="59" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15.5" font-weight="700" fill="#FCD34D">9.0× faster export</text>
+    <animate attributeName="opacity" values="0.82;1;0.82" dur="2.6s" repeatCount="indefinite"/>
+  </g>
+
+  <!-- Row 1: Before -->
+  <text x="56" y="118" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14.5" font-weight="600" fill="#CBD5E1">Before — FFmpeg QSV raw-frame pipe</text>
+  <rect x="56" y="130" width="1020" height="36" rx="11" fill="#10141C" stroke="#FFFFFF" stroke-opacity="0.07"/>
+  <rect x="56" y="130" height="36" rx="11" fill="url(#b-before)">
+    <animate attributeName="width" values="0;1020;1020;0;0" keyTimes="0;0.3;0.88;0.93;1" dur="5.2s" repeatCount="indefinite"/>
+  </rect>
+  <g opacity="0">
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.26;0.31;0.88;0.92;1" dur="5.2s" repeatCount="indefinite"/>
+    <text x="1094" y="153" font-family="'JetBrains Mono', Consolas, monospace" font-size="17" font-weight="600" fill="#FCA5A5">83.04 s</text>
+  </g>
+
+  <!-- Row 2: After -->
+  <text x="56" y="198" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14.5" font-weight="600" fill="#CBD5E1">After — WebCodecs + mp4-muxer + FFmpeg remux</text>
+  <rect x="56" y="210" width="1020" height="36" rx="11" fill="#10141C" stroke="#FFFFFF" stroke-opacity="0.07"/>
+  <rect x="56" y="210" height="36" rx="11" fill="url(#b-after)" filter="url(#b-glow-filter)">
+    <animate attributeName="width" values="0;113.4;113.4;0;0" keyTimes="0;0.3;0.88;0.93;1" dur="5.2s" repeatCount="indefinite"/>
+  </rect>
+  <g clip-path="url(#b-after-clip)">
+    <rect x="56" y="210" width="46" height="36" fill="url(#b-shine)" opacity="0.7">
+      <animate attributeName="x" values="40;130;130" keyTimes="0;0.5;1" dur="3.2s" repeatCount="indefinite"/>
+    </rect>
+  </g>
+  <g opacity="0">
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.26;0.31;0.88;0.92;1" dur="5.2s" repeatCount="indefinite"/>
+    <text x="182" y="233" font-family="'JetBrains Mono', Consolas, monospace" font-size="17" font-weight="700" fill="#6EE7B7">9.23 s</text>
+  </g>
+
+  <!-- Summary tiles -->
+  <g font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif">
+    <rect x="56" y="274" width="322" height="52" rx="11" fill="#10141C" stroke="#FFFFFF" stroke-opacity="0.07"/>
+    <text x="72" y="296" font-size="13.5" font-weight="700" fill="#F1F5F9">9.0× faster</text>
+    <text x="72" y="314" font-size="11.5" fill="#94A3B8">83.04 s → 9.23 s wall-clock export</text>
+
+    <rect x="392" y="274" width="322" height="52" rx="11" fill="#10141C" stroke="#FFFFFF" stroke-opacity="0.07"/>
+    <text x="408" y="296" font-size="13.5" font-weight="700" fill="#F1F5F9">0 ms GPU readback</text>
+    <text x="408" y="314" font-size="11.5" fill="#94A3B8">was 5,953 ms with readPixels</text>
+
+    <rect x="728" y="274" width="348" height="52" rx="11" fill="#10141C" stroke="#FFFFFF" stroke-opacity="0.07"/>
+    <text x="744" y="296" font-size="13.5" font-weight="700" fill="#F1F5F9">514 ms source seek &amp; decode</text>
+    <text x="744" y="314" font-size="11.5" fill="#94A3B8">was 42,322 ms — verified with ffprobe</text>
+  </g>
+</svg>
