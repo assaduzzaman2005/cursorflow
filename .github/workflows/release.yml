@@ -1,0 +1,114 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*.*.*'
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    name: Windows installers
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Provision FFmpeg and telemetry helper
+        run: npm run setup:win
+
+      - name: Build NSIS installer and portable executable
+        run: npm run dist:win
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+
+      - name: Upload Windows artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: cursorflow-windows
+          if-no-files-found: error
+          retention-days: 7
+          path: |
+            release/CursorFlow-Setup-*.exe
+            release/CursorFlow-Portable-*.exe
+
+  build-linux:
+    name: Linux AppImage + deb
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install FFmpeg and Debian packaging tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ffmpeg fakeroot dpkg
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Provision FFmpeg binaries
+        run: npm run ensure:ffmpeg
+
+      - name: Build AppImage and deb
+        run: npm run dist:linux
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+
+      - name: Upload Linux artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: cursorflow-linux
+          if-no-files-found: error
+          retention-days: 7
+          path: |
+            release/CursorFlow-*-linux-*.AppImage
+            release/CursorFlow-*-linux-*.deb
+
+  publish:
+    name: Publish GitHub Release
+    needs: [build-windows, build-linux]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download build artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+          merge-multiple: true
+
+      - name: Generate SHA-256 checksums
+        working-directory: artifacts
+        run: |
+          sha256sum CursorFlow-* > SHA256SUMS.txt
+          cat SHA256SUMS.txt
+
+      - name: Create release and upload binaries
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          fail_on_unmatched_files: true
+          files: |
+            artifacts/CursorFlow-Setup-*.exe
+            artifacts/CursorFlow-Portable-*.exe
+            artifacts/CursorFlow-*-linux-*.AppImage
+            artifacts/CursorFlow-*-linux-*.deb
+            artifacts/SHA256SUMS.txt

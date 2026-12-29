@@ -1,0 +1,30 @@
+# Clean-room REA hygiene: never commit reference installers, extracted macOS artifacts or audit dumps.
+*.dmg
+_rea_temp/
+docs/REA_INVENTORY.json
+
+# Dependencies & build output
+node_modules/
+dist/
+dist-electron/
+release/
+.cache/
+*.log
+
+# Provisioned / compiled binaries (fetched or built locally via npm run setup:win / ensure:ffmpeg / compile:telemetry)
+bin/
+native/CursorTelemetry.exe
+native/CursorTelemetry
+
+# Local verification artifacts
+test_export.*
+test_export_*
+*.cflow/
+test-results/
+playwright-report/
+
+# Environment & OS noise
+.env
+.env.*
+.DS_Store
+Thumbs.db

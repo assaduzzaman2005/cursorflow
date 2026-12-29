@@ -1,0 +1,69 @@
+appId: dev.cursorflow.app
+productName: CursorFlow
+copyright: Copyright © 2026 CursorFlow Contributors
+
+directories:
+  output: release
+  buildResources: build
+
+# Vite bundles the renderer and esbuild bundles the Electron main/preload processes,
+# so the packaged app only needs those three outputs plus package.json. The explicit
+# node_modules exclusion stops electron-builder from copying production dependencies
+# into app.asar — nothing in the packaged app requires them at runtime.
+files:
+  - dist/**/*
+  - dist-electron/**/*
+  - package.json
+  - '!node_modules/**/*'
+
+asar: true
+npmRebuild: false
+
+win:
+  icon: build/icon.ico
+  target:
+    - target: nsis
+      arch: [x64]
+    - target: portable
+      arch: [x64]
+  extraResources:
+    - from: bin/ffmpeg.exe
+      to: bin/ffmpeg.exe
+    - from: bin/ffprobe.exe
+      to: bin/ffprobe.exe
+    - from: native/CursorTelemetry.exe
+      to: native/CursorTelemetry.exe
+
+nsis:
+  artifactName: CursorFlow-Setup-${version}.${ext}
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: CursorFlow
+  deleteAppDataOnUninstall: false
+
+portable:
+  artifactName: CursorFlow-Portable-${version}.${ext}
+  requestExecutionLevel: user
+
+linux:
+  icon: build/icon.png
+  executableName: cursorflow
+  category: AudioVideo
+  synopsis: Local-first screen recorder and demo video editor
+  description: CursorFlow records cursor-free screen video and rebuilds smooth auto-zooms, spring-physics cursors, click ripples and keystroke callouts entirely on your machine.
+  vendor: CursorFlow Contributors
+  maintainer: CursorFlow Contributors <cursorflow@users.noreply.github.com>
+  target:
+    - target: AppImage
+      arch: [x64]
+    - target: deb
+      arch: [x64]
+  artifactName: CursorFlow-${version}-linux-${arch}.${ext}
+  extraResources:
+    - from: bin/ffmpeg
+      to: bin/ffmpeg
+    - from: bin/ffprobe
+      to: bin/ffprobe
