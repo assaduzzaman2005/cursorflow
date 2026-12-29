@@ -4,6 +4,14 @@
   "description": "CursorFlow — open-source, local-first screen recorder and studio-grade demo editor for Windows and Linux.",
   "license": "MIT",
   "author": "CursorFlow Contributors",
+  "homepage": "https://github.com/assaduzzaman2005/cursorflow#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/assaduzzaman2005/cursorflow.git"
+  },
+  "bugs": {
+    "url": "https://github.com/assaduzzaman2005/cursorflow/issues"
+  },
   "private": true,
   "main": "dist-electron/main.cjs",
   "scripts": {
@@ -18,8 +26,8 @@
     "test:e2e": "npm run build && playwright test",
     "test:faults": "npm run build && node scripts/test_faults.mjs",
     "build:icon": "node scripts/build_icon.mjs",
-    "dist:win": "npm run build && npm run build:icon && electron-builder --win",
-    "dist:linux": "npm run build && electron-builder --linux",
+    "dist:win": "npm run build && npm run build:icon && electron-builder --win --publish never",
+    "dist:linux": "npm run build && electron-builder --linux --publish never",
     "audit": "node scripts/audit.mjs",
     "setup:win": "node scripts/ensure_ffmpeg.mjs && node scripts/compile_telemetry.mjs",
     "ensure:ffmpeg": "node scripts/ensure_ffmpeg.mjs",

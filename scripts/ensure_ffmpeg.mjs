@@ -45,7 +45,8 @@ function copyLocalFallback() {
   const srcDir = dirname(srcFfmpeg);
   const whichProbe = spawnSync(isWin ? 'where' : 'which', [ffprobeName], { encoding: 'utf8' });
   const srcProbe = (whichProbe.stdout || '').split(/\r?\n/).map((s) => s.trim()).find((p) => existsSync(p)) || join(srcDir, ffprobeName);
-  console.log(`[ffmpeg] Download unavailable — copying local installation from ${srcDir}`);
+  mkdirSync(binDir, { recursive: true });
+  console.log(`[ffmpeg] Copying local installation from ${srcDir}`);
   // Copy executables and any sibling DLLs so the local copy is self-contained.
   copyFileSync(srcFfmpeg, ffmpegPath);
   if (existsSync(srcProbe)) copyFileSync(srcProbe, ffprobePath);
